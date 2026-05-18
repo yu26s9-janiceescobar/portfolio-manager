@@ -9,6 +9,10 @@ public abstract class FixedAsset implements Valuable{
         this.marketValue = marketValue;
     }
 
+    public int compareTo(Valuable other){
+        return Double.compare(this.getValue(), other.getValue());
+    }
+
     public String getName(){
         return name;
     }

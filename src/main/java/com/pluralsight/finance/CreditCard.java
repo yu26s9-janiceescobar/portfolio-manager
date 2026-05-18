@@ -9,14 +9,21 @@ public class CreditCard implements Valuable{
         this.accountNumber = accountNumber;
         this.balance = balance;
     }
+    public int compareTo(Valuable other){
+        return Double.compare(this.getValue(), other.getValue());
+    }
     public double getValue(){
         return balance;
     }
     public void charge(double amount){
         balance += amount;
     }
-    public void pay(double amount){
-        balance -= amount;
+    public boolean pay(double amount){
+        if ((balance - amount) > 0 ){
+            balance -= amount;
+            return true;
+        }
+        return false;
     }
     public String getName() {
         return name;
@@ -35,7 +42,7 @@ public class CreditCard implements Valuable{
     }
 
     public double getBalance() {
-        return balance;
+        return -balance;
     }
 
     public void setBalance(double balance) {

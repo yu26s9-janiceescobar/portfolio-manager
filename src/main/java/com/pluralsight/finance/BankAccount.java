@@ -12,6 +12,9 @@ public class BankAccount implements Valuable {
     public double getValue(){
         return balance;
     }
+    public int compareTo(Valuable other){
+        return Double.compare(this.getValue(), other.getValue());
+    }
     public void deposit(double amount){
         balance += amount;
     }
